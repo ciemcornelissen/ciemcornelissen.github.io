@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-New preprint: **LaFree World Model (LaFreeWM)** introduces Label-Free pretraining for action-conditioned JEPA world models. It learns discrete latent actions from unlabelled observation sequences and uses limited labelled data to support continuous-action planning. [Read the preprint]({{ '/assets/pdf/LaFreeWM_Preprint.pdf' | relative_url }}).
+In our [LaFreeWM preprint]({{ '/assets/pdf/LaFreeWM_Preprint.pdf' | relative_url }}), we show how a world model can learn from video and use a small set of labelled actions to plan.

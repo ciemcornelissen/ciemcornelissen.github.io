@@ -1,0 +1,48 @@
+<section class="project-teaser" aria-labelledby="teaser-title">
+  <div class="teaser-copy">
+    <div class="teaser-label">Featured project · Isaac Lab simulation</div>
+    <h2 id="teaser-title">
+      Decouple to <span>Plan,</span><br>
+      Recouple to <span>Control</span>
+    </h2>
+    <p>Watch diffusion turn noise into 25 possible paths. The robot then puts the cube in the bowl and the banana in the bin.</p>
+    <div class="teaser-links">
+      <a href="{{ page.featured_project }}">Explore project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a href="{{ page.featured_project }}lab/index.html#drive"
+        >Try it yourself <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+      ></a>
+    </div>
+  </div>
+  <div class="teaser-demo" data-trace="{{ '/assets/json/decouple-recouple.json' | relative_url }}">
+    <div class="teaser-scene">
+      <video
+        muted
+        playsinline
+        controls
+        preload="none"
+        poster="{{ '/assets/video/decouple-recouple.jpg' | relative_url }}"
+        src="{{ '/assets/video/decouple-recouple.mp4' | relative_url }}"
+        aria-label="Isaac Lab simulation of a robot arm placing a cube in a bowl and then a banana in a bin"
+      ></video>
+      <canvas width="640" height="640" hidden aria-hidden="true"></canvas>
+      <svg viewBox="0 0 640 640" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path stroke="#78aeff" stroke-width="2" opacity=".32"></path>
+        <polyline class="plan" stroke="#528fff" stroke-width="5"></polyline>
+        <polyline class="motion" stroke="#ff914d" stroke-width="6"></polyline>
+        <circle r="8" fill="#ff914d" stroke="#fff" stroke-width="3" visibility="hidden"></circle>
+      </svg>
+    </div>
+    <div class="teaser-phase" hidden>Diffusion</div>
+    <div class="teaser-controls" hidden>
+      <button type="button" class="playback" aria-label="Play simulation"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+      <button type="button" class="replay" aria-label="Replay from the beginning" title="Replay from the beginning">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+      </button>
+      <input type="range" min="0" max="1" value="0" step="0.05" aria-label="Simulation time in seconds" disabled>
+      <button type="button" class="paths" aria-pressed="true" title="Blue shows planned paths. Orange tracks the gripper." hidden>
+        <i class="fa-solid fa-route" aria-hidden="true"></i> 25 paths
+      </button>
+    </div>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/decouple-recouple.js' | relative_url }}"></script>

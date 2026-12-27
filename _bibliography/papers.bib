@@ -3,6 +3,22 @@
 
 @string{aps = {American Physical Society,}}
 
+@article{cornelissen2026decouple,
+  abbr={Preprint},
+  title={Decouple to Plan, Recouple to Control: Long Horizon Goal Reaching using a World Model},
+  author={Cornelissen, Ciem and Vander Mijnsbrugge, David and Simoens, Pieter},
+  journal={arXiv preprint 2612.37544},
+  year={2026},
+  note={Ciem Cornelissen and David Vander Mijnsbrugge contributed equally.},
+  abstract={How can a robot reach a goal many actions away when its world model predicts only a few steps ahead? We train a diffusion planner on sequences of observations without action labels. It proposes several paths between the current view and a goal image. A model predictive controller uses a frozen world model to choose actions along those paths. Where the proposed paths agree, the controller tracks them closely. It uses the world model to estimate how far ahead it can aim while still correcting errors. Across five simulated robot manipulation tasks in Isaac Lab, our controller solved 39 of 60 trials. Direct action search with the same world model solved none.},
+  bibtex_show={true},
+  selected={true},
+  arxiv={2612.37544},
+  pdf={https://arxiv.org/pdf/2612.37544},
+  website={https://ciemcornelissen.github.io/decouple-recouple/},
+  preview={decouple_recouple.jpg}
+}
+
 @article{cornelissen2026lafreewm,
   abbr={Preprint},
   title={LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models},
@@ -25,6 +41,7 @@
   abstract={A self-supervised framework that learns unified representations from RGB images and aligned companion modalities. Extends LeJEPA to the multi-modal setting by learning fusion tokens that act as a latent bottleneck between modality-specific patch stems inside a shared transformer. Evaluated on Waymo, nuScenes, and RGB-thermal FLIR benchmarks, demonstrating strong performance-efficiency trade-offs for detection, depth estimation, and segmentation.},
   bibtex_show={true},
   selected={true},
+  code={https://github.com/ciemcornelissen/le-mumo-jepa},
   pdf={openreview_combined.pdf},
   preview={lemumojepa_paper.png}
 }
@@ -37,7 +54,7 @@
   year={2025},
   abstract={Development of the LISA framework for illumination-invariant hyperspectral imaging analysis in precision viticulture. An end-to-end IoT-enabled robotic system for non-destructive, real-time mapping of grape yield and quality.},
   bibtex_show={true},
-  selected={true},
+  code={https://github.com/ciemcornelissen/LISA},
   pdf={Ciem_Hyperspectral_grape_monitoring_IoT_journal_Final.pdf},
   preview={iot_paper.png}
 }
@@ -50,7 +67,7 @@
   year={2025},
   abstract={Introduction of the OHSLIC algorithm for computationally efficient, real-time phenotype segmentation from hyperspectral imaging data. Enables on-device processing on UAVs.},
   bibtex_show={true},
-  selected={true},
+  code={https://github.com/ciemcornelissen/OHSLIC},
   pdf={Adaptive_Clustering_for_Efficient_Phenotype_Segmentation_of_UAV_Hyperspectral_Data.pdf},
   preview={wacv_paper.png}
 }
@@ -63,7 +80,6 @@
   year={2025},
   abstract={A novel investigation into the fairness of adaptive neural networks, analyzing disparities in computational resource allocation across demographic subgroups. Introduces computational resource allocation as a new dimension of AI fairness.},
   bibtex_show={true},
-  selected={true},
   preview={nca_paper.png}
 }
 
@@ -74,7 +90,6 @@
   school={KU Leuven},
   abstract={Master's thesis in Artificial Intelligence exploring the application of quantum computing techniques to Earth observation and remote sensing challenges.},
   bibtex_show={true},
-  selected={true},
   pdf={Master_Thesis_A_I_CiemCornelissen.pdf},
   preview={quantum_thesis.png}
 }
@@ -86,7 +101,6 @@
   school={Ghent University},
   abstract={Master's thesis in Physics applying advanced computational and statistical methods to model complex, non-linear, and stochastic systems in financial markets.},
   bibtex_show={true},
-  selected={true},
   pdf={Masterthesis_Cornelissen_Ciem.pdf},
   preview={physics_thesis.png}
 }

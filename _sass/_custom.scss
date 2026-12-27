@@ -176,3 +176,239 @@ samp {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 }
+
+// Homepage project film
+.project-teaser {
+  position: relative;
+  margin: 1.5rem 0 2rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #0a0f1e;
+  color: #fff;
+
+  .teaser-copy {
+    position: relative;
+    z-index: 1;
+    width: 49%;
+    padding: 2.3rem 0 2.3rem 2rem;
+  }
+
+  .teaser-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #bbcced;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+
+    &::before {
+      content: "";
+      width: 1.8rem;
+      height: 2px;
+      background: linear-gradient(90deg, #87aaff 50%, #ff945c 50%);
+    }
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 3.8vw, 2.35rem);
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    color: white;
+    font-weight: 700;
+    margin: 1rem 0;
+    span:first-child {
+      color: #87aaff;
+    }
+    span:last-child {
+      color: #ff945c;
+    }
+  }
+
+  p {
+    color: #d3dbed;
+    max-width: 22rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .teaser-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.15rem;
+    a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: white;
+      i {
+        margin-left: 0.3rem;
+        font-size: 0.8em;
+      }
+      &:first-child {
+        padding: 0.7rem 0.95rem;
+        background: white;
+        color: #0a0f1e;
+        border-radius: 0.45rem;
+        &:hover {
+          background: #dce7ff;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+
+  .teaser-demo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 54%;
+    overflow: hidden;
+    &.interactive::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(90deg, #0a0f1e 2%, transparent 28%), linear-gradient(0deg, #0a0f1eef, transparent 25%);
+      pointer-events: none;
+    }
+  }
+
+  // Keep the entire native player accessible until the custom controls are ready.
+  .teaser-demo.interactive .teaser-scene {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .teaser-scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    video,
+    canvas,
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    video[controls] {
+      pointer-events: auto;
+    }
+    polyline,
+    circle {
+      filter: drop-shadow(0 1px 2px #091732);
+    }
+  }
+
+  .teaser-phase {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    z-index: 1;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2rem;
+    background: #0a0f1ee6;
+    color: #b6d2ff;
+    font-weight: 600;
+    font-size: 0.8rem;
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: currentColor;
+      margin-right: 0.45rem;
+    }
+    &.control {
+      color: #ffad7d;
+    }
+  }
+
+  .teaser-controls {
+    position: absolute;
+    inset: auto 1rem 0.9rem 12%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 1;
+    button {
+      background: #0a0f1ed9;
+      color: white;
+      border: 1px solid #ffffff60;
+      border-radius: 2rem;
+      height: 2.3rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      &:hover {
+        background: #25375c;
+      }
+    }
+    .playback,
+    .replay {
+      width: 2.3rem;
+    }
+    .paths {
+      padding: 0 0.85rem;
+      i {
+        margin-right: 0.25rem;
+      }
+      &[aria-pressed="true"] {
+        border-color: #87aaff;
+        i {
+          color: #87aaff;
+        }
+      }
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      accent-color: #a9c5ff;
+      cursor: pointer;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .teaser-copy {
+      width: auto;
+      padding: 1.5rem 1.25rem 0.75rem;
+    }
+    h2 {
+      font-size: clamp(1.45rem, 7.5vw, 2.1rem);
+    }
+    p {
+      max-width: none;
+      margin-bottom: 1rem;
+    }
+    .teaser-demo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.2;
+      &.interactive::after {
+        background: linear-gradient(0deg, #0a0f1eee, transparent 25%, transparent 80%, #0a0f1e 98%);
+      }
+    }
+    .teaser-controls {
+      left: 1rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .teaser-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+    }
+    .teaser-links {
+      gap: 0.75rem;
+    }
+    .teaser-links a {
+      font-size: 0.8rem;
+    }
+    .teaser-links a:first-child {
+      padding-inline: 0.75rem;
+    }
+  }
+}
